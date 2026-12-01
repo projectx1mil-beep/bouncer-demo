@@ -5,111 +5,232 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#000000">
-<title>Bouncer · Progress preview</title>
-<link rel="icon" type="image/svg+xml" href="brand/bouncer-badge-oxblood.svg">
-<link rel="apple-touch-icon" href="brand/app-icon-1024.png">
+<title>Bouncer · Dubai’s most wanted keys, delivered</title>
+<meta name="description" content="Progress preview of Bouncer: the iPhone app, the Android app and the website.">
+<meta property="og:title" content="Bouncer · progress preview">
+<meta property="og:description" content="Luxury cars delivered to your door in Dubai. Try the iPhone app, the Android app and the website.">
+<meta property="og:image" content="hub/ed-marina-night.webp">
+<link rel="icon" type="image/webp" href="hub/app-icon-b-black.webp">
+<link rel="apple-touch-icon" href="hub/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root { --red:#E0203A; --ox:#7A0000; }
-  * { box-sizing: border-box; margin: 0; }
-  body { background: radial-gradient(ellipse at 50% 0%, #3a0610 0%, #0a0405 45%, #000 80%) fixed; color: #fff; font: 16px/1.55 -apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: max(28px, env(safe-area-inset-top)) max(20px, 4vw) 64px; }
-  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-  header img { height: 46px; }
-  .tag { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.5); }
-  h1 { font-size: clamp(36px, 6vw, 68px); line-height: 1.02; letter-spacing: -.03em; margin-top: 56px; max-width: 14ch; }
-  .lede { margin-top: 18px; font-size: 18px; color: rgba(255,255,255,.7); max-width: 56ch; }
-  .cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); margin-top: 44px; }
-  a.card { display: flex; flex-direction: column; gap: 10px; padding: 28px; border-radius: 28px; text-decoration: none; color: inherit; background: linear-gradient(160deg, rgba(255,255,255,.08), rgba(255,255,255,.02)); border: 1px solid rgba(255,255,255,.1); transition: transform .3s, border-color .3s; }
-  a.card:hover { transform: translateY(-3px); border-color: rgba(255,255,255,.28); }
-  a.card.primary { background: linear-gradient(150deg, #9E0B1F, #3A0008 70%); border-color: rgba(255,255,255,.14); }
-  .card h2 { font-size: 26px; letter-spacing: -.02em; }
-  .card p { color: rgba(255,255,255,.72); }
-  .card .go { margin-top: auto; padding-top: 14px; font-weight: 600; }
-  .card ul { padding-left: 18px; color: rgba(255,255,255,.72); font-size: 15px; }
-  section { margin-top: 72px; }
-  section h3 { font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.5); margin-bottom: 18px; }
-  .logos { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); }
-  .logos img { width: 100%; aspect-ratio: 1.9; object-fit: contain; border-radius: 18px; }
-  .badges { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
-  .badges img { width: 130px; height: 130px; }
-  .ai { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
-  .ai .disc { width: 150px; height: 150px; border-radius: 50%; overflow: hidden; position: relative; background: radial-gradient(circle at 50% 35%, #F0354B, #9E0B1F 55%, #3A0008); box-shadow: 0 20px 60px rgba(224,32,58,.35); flex: none; }
-  .ai .disc img { position: absolute; left: 4%; top: 6%; width: 92%; }
-  .ai p { max-width: 52ch; color: rgba(255,255,255,.72); }
-  .note { margin-top: 64px; padding: 18px 20px; border-radius: 18px; background: rgba(255,255,255,.05); color: rgba(255,255,255,.6); font-size: 14px; }
-  .wa { display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 999px; background: #25D366; color: #052E16; font-weight: 700; text-decoration: none; }
+:root{--red:#E0203A;--red-text:#FF4D63;--s1:#141416;--s2:#1C1C1E;--s3:#2C2C2E;--l2:rgba(235,235,245,.62);--l3:rgba(235,235,245,.36);--font:-apple-system,"SF Pro Text","SF Pro Display",Inter,system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:#000}
+body{margin:0;background:#000;color:#fff;font-family:var(--font);-webkit-font-smoothing:antialiased;letter-spacing:-.2px}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.kicker{font:600 12px/16px var(--font);letter-spacing:1.4px;text-transform:uppercase;color:var(--red-text)}
+.l2{color:var(--l2)}.l3{color:var(--l3)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:54px;padding:0 26px;border-radius:999px;font:600 17px/22px var(--font);letter-spacing:-.4px;text-decoration:none;white-space:nowrap;transition:transform .2s cubic-bezier(.2,.9,.3,1.3),background .2s}
+.btn:active{transform:scale(.97)}
+.btn-white{background:#fff;color:#000}
+.btn-glass{background:rgba(120,120,128,.24);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);box-shadow:inset 0 .5px 0 rgba(255,255,255,.28),inset 0 0 0 .5px rgba(255,255,255,.1);color:#fff}
+.btn-wa{background:#25D366;color:#04240F;height:40px;padding:0 16px;font-size:15px}
+.card{background:var(--s1);border-radius:28px;box-shadow:inset 0 .5px 0 rgba(255,255,255,.12)}
+header{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.72);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border-bottom:.5px solid rgba(255,255,255,.08);padding-top:env(safe-area-inset-top)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img:first-child{width:34px;height:34px;border-radius:8px}
+nav.sections{display:flex;gap:24px;font-size:15px}
+nav.sections a{text-decoration:none;color:rgba(255,255,255,.72)}
+nav.sections a:hover{color:#fff}
+@media (max-width:820px){nav.sections{display:none}}
+/* hero */
+.hero{position:relative;overflow:hidden;padding:84px 0 0}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 70%,rgba(224,32,58,.30),rgba(0,0,0,0) 70%);pointer-events:none}
+.hero .wrap{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px}
+h1{margin:0;font-size:clamp(44px,7.2vw,88px);line-height:.98;font-weight:700;letter-spacing:-.035em;max-width:980px;text-wrap:balance}
+.lede{margin:0;max-width:640px;font-size:20px;line-height:26px;color:var(--l2)}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.stage{position:relative;width:1080px;height:640px;margin-top:48px;flex:none}
+.dev{position:absolute;overflow:hidden;background:#000}
+.dev iframe{border:0;display:block;transform-origin:0 0;background:#000;position:relative;visibility:hidden}
+.dev iframe.on{visibility:visible}
+.dev .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dev-web{left:0;top:140px;width:572px;height:390px;border-radius:16px;box-shadow:0 0 0 1px rgba(255,255,255,.09),0 40px 90px rgba(0,0,0,.75);background:var(--s1)}
+.dev-web .bar{height:34px;display:flex;align-items:center;gap:7px;padding:0 14px;background:var(--s2)}
+.dev-web .bar i{width:11px;height:11px;border-radius:50%;background:#3A3A3C}
+.dev-web .bar span{margin-left:12px;font-size:12px;color:var(--l3)}
+.dev-web .screen{position:relative;width:572px;height:356px;overflow:hidden}
+.dev-web iframe{width:1280px;height:797px;transform:scale(.4469)}
+.dev-and{right:0;top:120px;width:250px;height:556px;border-radius:40px;box-shadow:0 0 0 9px #1F1F21,0 0 0 10px #333,0 40px 90px rgba(0,0,0,.75)}
+.dev-and iframe{width:412px;height:915px;transform:scale(.6068)}
+.dev-ios{left:50%;top:0;width:300px;height:652px;margin-left:-150px;border-radius:54px;box-shadow:0 0 0 11px #2A2826,0 0 0 12px #57524E,0 60px 120px rgba(0,0,0,.85);z-index:2}
+.dev-ios iframe{width:402px;height:874px;transform:scale(.7463)}
+.dev-label{position:absolute;bottom:-44px;left:0;right:0;text-align:center;font-size:13px;color:var(--l2)}
+.stage{transform-origin:top center}
+body{overflow-x:hidden}
+/* sections */
+section.block{padding:128px 0 0}
+h2{margin:0;font-size:clamp(34px,4.4vw,52px);line-height:1.05;font-weight:700;letter-spacing:-.03em;text-wrap:balance}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:16px;margin-top:32px}
+.app{position:relative;padding:28px;display:flex;flex-direction:column;gap:12px;min-height:320px;text-decoration:none;transition:transform .35s cubic-bezier(.2,.9,.3,1.2),box-shadow .35s}
+.app:hover{transform:translateY(-4px);box-shadow:inset 0 .5px 0 rgba(255,255,255,.18),0 30px 60px rgba(0,0,0,.6)}
+.app.featured{background:radial-gradient(80% 70% at 100% 0%,rgba(224,32,58,.30),rgba(0,0,0,0) 70%),var(--s1)}
+.app .tag{font:600 11px/13px var(--font);letter-spacing:.8px;text-transform:uppercase;color:var(--l2)}
+.app h3{margin:0;font-size:28px;line-height:34px;font-weight:700}
+.app p{margin:0;font-size:15px;line-height:20px;color:var(--l2)}
+.app ul{margin:0;padding-left:18px;font-size:15px;line-height:22px;color:var(--l2)}
+.app .go{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.app .go b{font-size:17px;color:var(--red-text)}
+.app .qr{width:84px;height:84px;border-radius:12px;background:#fff;padding:6px}
+@media (hover:none){.app .qr{display:none}}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:16px;margin-top:32px}
+.feat .card{padding:24px;display:flex;flex-direction:column;gap:8px}
+.feat h4{margin:0;font-size:20px;line-height:25px;font-weight:600}
+.feat p{margin:0;font-size:15px;line-height:20px;color:var(--l2)}
+.ai{display:flex;align-items:center;gap:56px;flex-wrap:wrap}
+.head{width:280px;height:280px;border-radius:50%;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(circle at 38% 30%,#2C2C30,#0E0E10 70%);box-shadow:0 0 140px rgba(224,32,58,.35),inset 0 0 0 .5px rgba(255,255,255,.14)}
+.head img{width:72px}
+.marks{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-top:28px}
+.marks .ic{width:112px;height:112px;border-radius:25px}
+footer{padding:120px 0 calc(48px + env(safe-area-inset-bottom))}
+.note{margin-top:20px;font-size:13px;line-height:18px;color:var(--l3);max-width:760px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <img src="brand/bouncer-white.svg" alt="Bouncer">
-    <span class="tag">Progress preview · December 2026</span>
-  </header>
-
-  <h1>Bouncer. Where we’re at.</h1>
-  <p class="lede">Luxury car rental in Dubai: Rolls-Royce, Lamborghini, Ferrari, G-Class and Range Rover, delivered to the door, paid in crypto, with Bouncer AI as the concierge. Two working prototypes to click through.</p>
-
-  <div class="cards">
-    <a class="card primary" href="iphone/">
-      <span class="tag" style="color:rgba(255,255,255,.75)">01 · iPhone app</span>
-      <h2>The app</h2>
-      <p>Designed for iPhone first. On a phone it runs full screen; on a computer it sits in an iPhone frame with a menu of user journeys.</p>
-      <ul>
-        <li>Dynamic Island: payment confirming, booking confirmed, live delivery, Bouncer AI speaking</li>
-        <li>Sign in with Apple or phone + code</li>
-        <li>Choose a car and days, pay in USDT / USDC / BTC / ETH / SOL</li>
-        <li>Live delivery map, Bouncer AI chat and voice</li>
-      </ul>
-      <span class="go">Open the iPhone app →</span>
-    </a>
-    <a class="card" href="web/">
-      <span class="tag">02 · Website</span>
-      <h2>The website</h2>
-      <p>The same service on the web: landing page, the collection, car pages, crypto checkout and confirmation.</p>
-      <ul>
-        <li>Prices in AED, USD or GBP at today’s rate</li>
-        <li>Bouncer AI concierge and WhatsApp for rentals</li>
-      </ul>
-      <span class="go">Open the website →</span>
-    </a>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Bouncer home"><img src="hub/app-icon-b-black.webp" alt=""><img src="brand/bouncer-white.svg" alt="Bouncer" style="height:26px"></a>
+    <nav class="sections" aria-label="Sections"><a href="#apps">Apps</a><a href="#inside">Inside</a><a href="#ai">Bouncer AI</a><a href="#brand">Brand</a><a href="#research">Research</a></nav>
+    <a class="btn btn-wa" href="https://wa.me/message/DEKQZTQJFDX2L1" target="_blank" rel="noopener noreferrer">Rent on WhatsApp</a>
   </div>
+</header>
 
-  <section>
-    <h3>Bouncer AI</h3>
-    <div class="ai">
-      <div class="disc"><img src="brand/bouncer-ai-head.webp" alt="Bouncer AI avatar"></div>
-      <p>A 3D head-and-cap avatar for the in-app concierge. It recommends cars, handles delivery questions, explains crypto payment and hands over to the team on WhatsApp. Replies in this preview are scripted; the full app connects it to a live AI model, and the voice can be his.</p>
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <span class="kicker">Progress preview · 1 December 2026</span>
+      <h1>Dubai’s most wanted keys, delivered.</h1>
+      <p class="lede">Rolls-Royce, Lamborghini, Ferrari and G-Class at your door, paid by Apple Pay, card or crypto, with Bouncer AI as your concierge. All three apps are live below: tap around.</p>
+      <div class="ctas">
+        <a class="btn btn-white" href="iphone/">Open the iPhone app</a>
+        <a class="btn btn-glass" href="#apps">All three apps</a>
+      </div>
+      <div class="stage" aria-label="Live previews of the three apps">
+        <div class="dev dev-web">
+          <div class="bar"><i></i><i></i><i></i><span>bouncer · website</span></div>
+          <div class="screen"><img class="poster" src="hub/hero-cullinan-desert.webp" alt=""><iframe title="Bouncer website" data-src="web/" loading="lazy" tabindex="-1"></iframe></div>
+          <span class="dev-label">Website</span>
+        </div>
+        <div class="dev dev-ios"><img class="poster" src="hub/ed-marina-night.webp" alt=""><iframe title="Bouncer iPhone app" data-src="iphone/" loading="lazy"></iframe></div>
+        <div class="dev dev-and"><img class="poster" src="hub/ed-palm-gtc.webp" alt=""><iframe title="Bouncer Android app" data-src="android/" loading="lazy" tabindex="-1"></iframe></div>
+      </div>
     </div>
   </section>
 
-  <section>
-    <h3>The mark</h3>
-    <div class="logos">
-      <img src="brand/bouncer-white-on-oxblood.svg" alt="Bouncer logo, white on oxblood">
-      <img src="brand/bouncer-white-on-black.svg" alt="Bouncer logo, white on black">
-      <img src="brand/bouncer-red-on-black.svg" alt="Bouncer logo, red on black">
-      <img src="brand/bouncer-red-on-white.svg" alt="Bouncer logo, red on white">
-      <img src="brand/bouncer-black-on-white.svg" alt="Bouncer logo, black on white">
-      <img src="brand/bouncer-gold-on-black.svg" alt="Bouncer logo, gold on black">
-      <img src="brand/bouncer-black-on-gold.svg" alt="Bouncer logo, black on gold">
-      <img src="brand/bouncer-white-on-red.svg" alt="Bouncer logo, white on red">
-    </div>
-    <div class="badges" style="margin-top:20px">
-      <img src="brand/bouncer-badge-oxblood.svg" alt="Bouncer circle badge, oxblood">
-      <img src="brand/bouncer-badge-black.svg" alt="Bouncer circle badge, black">
-      <img src="brand/bouncer-badge-white.svg" alt="Bouncer circle badge, white">
-      <img src="brand/bouncer-badge-gold.svg" alt="Bouncer circle badge, gold">
-      <img src="brand/app-icon-1024.png" alt="Bouncer app icon" style="border-radius:28px">
+  <section class="block" id="apps">
+    <div class="wrap">
+      <span class="kicker">Three ways in</span>
+      <h2>Pick a device. It all works.</h2>
+      <div class="grid3">
+        <a class="card app featured" href="iphone/">
+          <span class="tag">01 · iPhone</span>
+          <h3>The iPhone app</h3>
+          <ul><li>Live Activity on the Lock Screen and in the Dynamic Island</li><li>Sign in with Apple; Apple Pay or crypto with slide-to-pay</li><li>Live delivery map and Bouncer AI with voice</li></ul>
+          <div class="go"><b>Open the iPhone app →</b><img class="qr" src="hub/qr-iphone.svg" alt="QR code to open the iPhone app on a phone"></div>
+        </a>
+        <a class="card app" href="android/">
+          <span class="tag">02 · Android</span>
+          <h3>The Android app</h3>
+          <ul><li>Material 3 Expressive, same brand</li><li>Google Pay first, crypto and card</li><li>Live Updates in the notification shade</li></ul>
+          <div class="go"><b>Open the Android app →</b><img class="qr" src="hub/qr-android.svg" alt="QR code to open the Android app on a phone"></div>
+        </a>
+        <a class="card app" href="web/">
+          <span class="tag">03 · Web</span>
+          <h3>The website</h3>
+          <ul><li>Landing page and the full collection</li><li>Crypto checkout and confirmation</li><li>Prices in AED, USD and GBP</li></ul>
+          <div class="go"><b>Open the website →</b><img class="qr" src="hub/qr-web.svg" alt="QR code to open the website on a phone"></div>
+        </a>
+      </div>
+      <p class="note">On a computer each app opens in a device frame with a menu of user journeys. On a phone it runs full screen; add it to your Home Screen for the app feel.</p>
     </div>
   </section>
 
-  <section>
-    <h3>Rentals</h3>
-    <a class="wa" href="https://wa.me/message/DEKQZTQJFDX2L1" target="_blank" rel="noopener noreferrer">WhatsApp for rentals in Dubai</a>
+  <section class="block" id="inside">
+    <div class="wrap">
+      <span class="kicker">Inside</span>
+      <h2>Built like the apps people already love.</h2>
+      <div class="feat">
+        <div class="card"><h4>Live Activity</h4><p>Payment, booked, on the way and arrived: on the Lock Screen and in the Dynamic Island, without opening the app.</p></div>
+        <div class="card"><h4>To your door</h4><p>A live map, the chauffeur, the plate and a handover code, like the best ride apps.</p></div>
+        <div class="card"><h4>Pay your way</h4><p>Apple Pay or Google Pay first. USDT, USDC, BTC, ETH and SOL behind slide-to-pay.</p></div>
+        <div class="card"><h4>Native code</h4><p>A SwiftUI app with an ActivityKit widget, written to Apple’s Human Interface Guidelines.</p></div>
+      </div>
+    </div>
   </section>
 
-  <p class="note">Preview only. No real payments are taken: the crypto QR codes and wallet addresses are deliberately invalid. Car photos are AI-generated placeholders. Prices are illustrative; USD and GBP use mid-market rates from 1 Dec 2026.</p>
-</div>
+  <section class="block" id="ai">
+    <div class="wrap ai">
+      <div class="head"><img src="hub/bouncer-b-red.svg" alt=""><span class="l2" style="font-size:13px">3D head in production</span></div>
+      <div style="flex:1 1 420px;display:flex;flex-direction:column;gap:14px">
+        <span class="kicker">Bouncer AI</span>
+        <h2>His face. Your concierge.</h2>
+        <p class="l2" style="margin:0;font-size:17px;line-height:24px">A 3D head-and-cap character of Bounce with the finish of Apple’s Memoji. It recommends cars, books them in the chat, talks in voice mode and hands you to the team on WhatsApp.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="brand">
+    <div class="wrap">
+      <span class="kicker">The mark</span>
+      <h2>The script B, from the Bouncer Hub logo.</h2>
+      <div class="marks">
+        <img class="ic" src="hub/app-icon-b-black.webp" alt="App icon, black">
+        <img class="ic" src="hub/app-icon-b-red.webp" alt="App icon, red">
+        <img class="ic" src="hub/app-icon-b-white.webp" alt="App icon, white">
+        <img src="brand/bouncer-white.svg" alt="Bouncer wordmark" style="height:68px;margin-left:16px">
+      </div>
+      <div class="marks" style="margin-top:16px">
+        <img src="brand/bouncer-badge-oxblood.svg" alt="Bouncer circle badge, oxblood" style="width:112px">
+        <img src="brand/bouncer-badge-black.svg" alt="Bouncer circle badge, black" style="width:112px">
+        <img src="brand/bouncer-badge-white.svg" alt="Bouncer circle badge, white" style="width:112px">
+        <img src="brand/bouncer-badge-gold.svg" alt="Bouncer circle badge, gold" style="width:112px">
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="research">
+    <div class="wrap" style="display:flex;flex-direction:column;gap:16px">
+      <span class="kicker">How it was designed</span>
+      <h2 style="max-width:920px">2,450 screens from 437 of the best iPhone apps, distilled into one system.</h2>
+      <p class="l2" style="margin:0;max-width:720px;font-size:17px;line-height:24px">Onboarding, browsing, checkout, delivery tracking, AI assistants and design systems, studied on Mobbin. Bouncer follows where the best apps agree, and Apple’s guidelines everywhere.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="btn btn-wa" href="https://wa.me/message/DEKQZTQJFDX2L1" target="_blank" rel="noopener noreferrer">Rent on WhatsApp</a>
+    <p class="note">Preview only. No real payments are taken: crypto QR codes and wallet addresses are deliberately invalid. Car photos are AI-generated placeholders and prices are illustrative; USD and GBP use mid-market rates from 1 December 2026.</p>
+  </div>
+</footer>
+<script>
+  // Scale the device stage to fit narrow screens.
+  const stage = document.querySelector('.stage');
+  const fit = () => {
+    const s = Math.min(1, (document.documentElement.clientWidth - 32) / 1080);
+    stage.style.transform = s < 1 ? `scale(${s})` : '';
+    stage.style.marginBottom = s < 1 ? `${Math.round(640 * s - 640 + 40)}px` : '';
+  };
+  fit(); addEventListener('resize', fit);
+  // Load the live apps into the device frames only on large screens.
+  if (window.matchMedia('(min-width: 900px)').matches) {
+    const frames = document.querySelectorAll('iframe[data-src]');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        const f = e.target; f.src = f.dataset.src;
+        f.addEventListener('load', () => { setTimeout(() => { f.classList.add('on'); const p = f.parentElement.querySelector('.poster'); if (p) p.remove(); }, 400); }, { once: true });
+        io.unobserve(f);
+      });
+    }, { rootMargin: '200px' });
+    frames.forEach((f) => io.observe(f));
+  }
+</script>
 </body>
 </html>
