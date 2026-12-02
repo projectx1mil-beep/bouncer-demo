@@ -5,232 +5,665 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#000000">
-<title>Bouncer · Dubai’s most wanted keys, delivered</title>
-<meta name="description" content="Progress preview of Bouncer: the iPhone app, the Android app and the website.">
-<meta property="og:title" content="Bouncer · progress preview">
-<meta property="og:description" content="Luxury cars delivered to your door in Dubai. Try the iPhone app, the Android app and the website.">
-<meta property="og:image" content="hub/ed-marina-night.webp">
-<link rel="icon" type="image/webp" href="hub/app-icon-b-black.webp">
+<title>Bouncer · Dubai’s most wanted keys</title>
+<meta name="description" content="Live preview of Bouncer: the iPhone app, the Android app and the website. Luxury cars delivered to your door in Dubai.">
+<meta property="og:title" content="Bouncer · Dubai’s most wanted keys">
+<meta property="og:description" content="Tonight’s drop, live. Try the iPhone app, the Android app and the website.">
+<meta property="og:image" content="https://projectx1mil-beep.github.io/bouncer-demo/hub/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/webp" href="hub/app-icon-b-red.webp">
 <link rel="apple-touch-icon" href="hub/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="hub/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="hub/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="hub/car-urus.webp" as="image">
 <style>
-:root{--red:#E0203A;--red-text:#FF4D63;--s1:#141416;--s2:#1C1C1E;--s3:#2C2C2E;--l2:rgba(235,235,245,.62);--l3:rgba(235,235,245,.36);--font:-apple-system,"SF Pro Text","SF Pro Display",Inter,system-ui,sans-serif}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;background:#000}
-body{margin:0;background:#000;color:#fff;font-family:var(--font);-webkit-font-smoothing:antialiased;letter-spacing:-.2px}
-a{color:inherit}
-img{display:block;max-width:100%}
-.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
-.kicker{font:600 12px/16px var(--font);letter-spacing:1.4px;text-transform:uppercase;color:var(--red-text)}
-.l2{color:var(--l2)}.l3{color:var(--l3)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:54px;padding:0 26px;border-radius:999px;font:600 17px/22px var(--font);letter-spacing:-.4px;text-decoration:none;white-space:nowrap;transition:transform .2s cubic-bezier(.2,.9,.3,1.3),background .2s}
-.btn:active{transform:scale(.97)}
-.btn-white{background:#fff;color:#000}
-.btn-glass{background:rgba(120,120,128,.24);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);box-shadow:inset 0 .5px 0 rgba(255,255,255,.28),inset 0 0 0 .5px rgba(255,255,255,.1);color:#fff}
-.btn-wa{background:#25D366;color:#04240F;height:40px;padding:0 16px;font-size:15px}
-.card{background:var(--s1);border-radius:28px;box-shadow:inset 0 .5px 0 rgba(255,255,255,.12)}
-header{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.72);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border-bottom:.5px solid rgba(255,255,255,.08);padding-top:env(safe-area-inset-top)}
+@font-face{font-family:Anton;font-style:normal;font-weight:400;font-display:swap;src:url(hub/fonts/anton-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(hub/fonts/inter-latin-wght-normal.woff2) format("woff2")}
+:root{
+  --bg:#000;--s1:#0E0E10;--s2:#161618;--s3:#232326;--line:#2A2A2D;
+  --red:#E0122E;--red-hi:#FF2A44;--redcard:radial-gradient(120% 90% at 70% 10%,#FF3B52,#B00820 70%);
+  --g1:#D1D1D6;--g2:#8E8E93;--g3:#5A5A5F;--green:#30D158;
+  --d:Anton,Impact,"Arial Narrow",sans-serif;--t:Inter,-apple-system,"SF Pro Text",system-ui,sans-serif;
+  --gut:clamp(16px,4vw,48px);--max:1360px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#000;overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:#000;color:#fff;font:400 16px/1.45 var(--t);-webkit-font-smoothing:antialiased;overflow-x:clip;text-rendering:optimizeLegibility}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+.d{font-family:var(--d);font-weight:400;text-transform:uppercase;letter-spacing:.004em}
+.red{color:var(--red-hi)}
+.g{color:var(--g2)}.g1{color:var(--g1)}
+.cap{font:700 11px/1.3 var(--t);letter-spacing:.14em;text-transform:uppercase}
+.out{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.22)}
+.num{font-variant-numeric:tabular-nums}
+.live{display:inline-flex;align-items:center;gap:10px}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red-hi);box-shadow:0 0 0 4px rgba(255,42,68,.22);animation:halo 1.6s ease-in-out infinite;flex:none}
+@keyframes halo{50%{box-shadow:0 0 0 7px rgba(255,42,68,.08)}}
+
+/* buttons */
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 28px;border-radius:28px;font:700 16px var(--t);white-space:nowrap;transition:transform .25s cubic-bezier(.3,1.4,.5,1),background .2s}
+.pill:active,.go:active,.press:active{transform:scale(.97)}
+.pill-w{background:#fff;color:#000}.pill-w:hover{background:#E8E8ED}
+.pill-s{background:var(--s3);color:#fff}.pill-s:hover{background:#2E2E32}
+.go{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px;border-radius:24px;background:#000;color:#fff;font:800 13px var(--t);letter-spacing:.06em;white-space:nowrap;transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
+.arrow{display:inline-block;transition:transform .25s}
+a:hover .arrow{transform:translateX(3px)}
+.wa-dot{width:18px;height:18px;flex:none}
+
+/* header */
+header{position:sticky;top:0;z-index:60;padding-top:env(safe-area-inset-top);background:rgba(0,0,0,.6);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border-bottom:1px solid rgba(255,255,255,.06)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand img:first-child{width:34px;height:34px;border-radius:8px}
-nav.sections{display:flex;gap:24px;font-size:15px}
-nav.sections a{text-decoration:none;color:rgba(255,255,255,.72)}
-nav.sections a:hover{color:#fff}
-@media (max-width:820px){nav.sections{display:none}}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .ic{width:34px;height:34px;border-radius:9px}
+.brand .wm{height:24px;width:auto}
+nav.sec{display:flex;gap:28px}
+nav.sec a{font:700 12px var(--t);letter-spacing:.14em;text-transform:uppercase;color:var(--g1);transition:color .2s}
+nav.sec a:hover{color:#fff}
+header .pill{height:40px;padding:0 16px;font-size:14px;gap:8px}
+@media (max-width:980px){nav.sec{display:none}}
+@media (max-width:420px){.brand .wm{display:none}}
+
 /* hero */
-.hero{position:relative;overflow:hidden;padding:84px 0 0}
-.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 70%,rgba(224,32,58,.30),rgba(0,0,0,0) 70%);pointer-events:none}
-.hero .wrap{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px}
-h1{margin:0;font-size:clamp(44px,7.2vw,88px);line-height:.98;font-weight:700;letter-spacing:-.035em;max-width:980px;text-wrap:balance}
-.lede{margin:0;max-width:640px;font-size:20px;line-height:26px;color:var(--l2)}
-.ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:6px}
-.stage{position:relative;width:1080px;height:640px;margin-top:48px;flex:none}
-.dev{position:absolute;overflow:hidden;background:#000}
-.dev iframe{border:0;display:block;transform-origin:0 0;background:#000;position:relative;visibility:hidden}
+.hero{position:relative;padding:clamp(28px,5vw,64px) 0 0}
+.hero::before{content:"";position:absolute;right:-10%;top:10%;width:70%;height:90%;background:radial-gradient(closest-side,rgba(224,18,46,.28),transparent);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,3vw,48px);align-items:end}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:22px}
+.hero-meta .cap{color:var(--g1)}
+h1.mega{font-size:clamp(84px,10.6vw,156px);line-height:.86;letter-spacing:-.005em}
+h1.mega span{display:block}
+.lede{margin-top:28px;max-width:470px;font-size:clamp(16px,1.3vw,18px);line-height:1.5;color:var(--g1)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.drop{position:relative;display:block;margin-top:clamp(150px,17vw,250px);border-radius:clamp(28px,3vw,40px);background:var(--redcard);min-height:clamp(260px,26vw,380px);padding:clamp(22px,2.4vw,36px);color:#fff;isolation:isolate;transition:transform .35s cubic-bezier(.3,1.3,.5,1)}
+.drop:hover{transform:translateY(-4px)}
+.drop:active{transform:scale(.985)}
+.drop::after{content:"";position:absolute;left:10%;right:10%;bottom:-40px;height:80px;background:radial-gradient(closest-side,rgba(224,18,46,.6),transparent);filter:blur(10px);z-index:-2}
+.drop .ghost{position:absolute;left:clamp(14px,2vw,30px);top:clamp(-300px,-20.5vw,-150px);font-size:clamp(150px,18vw,270px);line-height:.8;-webkit-text-stroke:2px rgba(255,255,255,.28);color:transparent;z-index:-1;pointer-events:none}
+.drop .car{position:absolute;width:112%;max-width:none;right:-10%;top:clamp(-210px,-15.5vw,-120px);filter:drop-shadow(0 28px 30px rgba(0,0,0,.55));pointer-events:none}
+.drop .top{position:relative;display:flex;justify-content:space-between;gap:12px}
+.drop .bot{position:absolute;left:clamp(22px,2.4vw,36px);right:clamp(16px,2vw,28px);bottom:clamp(18px,2vw,28px);display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.drop .name{font-size:clamp(44px,5vw,80px);line-height:.9;margin-top:6px}
+.drop .price{font:700 15px var(--t);margin-top:8px}
+.drop .price b{font-weight:800}
+.drop .cap{color:rgba(255,255,255,.88)}
+
+/* tape tickers */
+.tapes{position:relative;height:clamp(150px,13vw,200px);margin-top:clamp(56px,7vw,96px);overflow:hidden}
+.tape{position:absolute;left:-10%;width:120%;overflow:hidden;white-space:nowrap;padding:14px 0}
+.tape.t1{top:50%;transform:translateY(-50%) rotate(-3deg);background:var(--red);z-index:2;box-shadow:0 20px 50px rgba(224,18,46,.35)}
+.tape.t2{top:50%;transform:translateY(-50%) rotate(2.4deg);background:var(--s2);border-top:1px solid #2A2A2D;border-bottom:1px solid #2A2A2D}
+.track{display:inline-flex;animation:mq 38s linear infinite}
+.t2 .track{animation-direction:reverse;animation-duration:46s}
+.track>span{font-family:var(--d);text-transform:uppercase;font-size:clamp(22px,2.4vw,34px);line-height:1;letter-spacing:.03em;padding-right:.9em}
+.track i{font-style:normal;font-family:var(--t);font-size:.62em;vertical-align:.22em;padding-right:.9em}
+.t1 .track>span{color:#000}.t1 .track i{color:#fff}
+.t2 .track i{color:var(--red-hi)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* section heads */
+section.blk{padding-top:clamp(96px,11vw,168px)}
+.sh{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.sh .idx{font-family:var(--d);font-size:20px;color:var(--red-hi)}
+.sh .rule{flex:0 0 40px;height:1px;background:#333}
+h2.big{font-size:clamp(54px,8.2vw,128px);line-height:.88}
+.sub{margin-top:20px;max-width:560px;font-size:17px;line-height:1.5;color:var(--g1)}
+.headrow{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px}
+
+/* devices */
+.apps{position:relative}
+.apps .ghostw{position:absolute;left:50%;top:clamp(140px,14vw,220px);transform:translateX(-50%);font-size:clamp(200px,34vw,520px);line-height:.8;white-space:nowrap;pointer-events:none;-webkit-text-stroke:1.5px rgba(255,255,255,.08);color:transparent}
+.stage-wrap{position:relative;margin-top:clamp(40px,5vw,72px)}
+.stage-wrap::before{content:"";position:absolute;left:5%;right:5%;bottom:0;height:60%;background:radial-gradient(50% 60% at 50% 70%,rgba(224,18,46,.32),transparent 70%);pointer-events:none}
+.stage{position:relative;width:1240px;height:800px;margin:0 auto;transform-origin:top left}
+.dev{position:absolute;margin:0}
+.dev .scr{position:relative;overflow:hidden;background:#000;width:calc(var(--w)*var(--s)*1px);height:calc(var(--h)*var(--s)*1px)}
+.dev iframe{position:absolute;left:0;top:0;border:0;width:calc(var(--w)*1px);height:calc(var(--h)*1px);transform:scale(var(--s));transform-origin:0 0;background:#000;visibility:hidden}
 .dev iframe.on{visibility:visible}
-.dev .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.dev-web{left:0;top:140px;width:572px;height:390px;border-radius:16px;box-shadow:0 0 0 1px rgba(255,255,255,.09),0 40px 90px rgba(0,0,0,.75);background:var(--s1)}
-.dev-web .bar{height:34px;display:flex;align-items:center;gap:7px;padding:0 14px;background:var(--s2)}
-.dev-web .bar i{width:11px;height:11px;border-radius:50%;background:#3A3A3C}
-.dev-web .bar span{margin-left:12px;font-size:12px;color:var(--l3)}
-.dev-web .screen{position:relative;width:572px;height:356px;overflow:hidden}
-.dev-web iframe{width:1280px;height:797px;transform:scale(.4469)}
-.dev-and{right:0;top:120px;width:250px;height:556px;border-radius:40px;box-shadow:0 0 0 9px #1F1F21,0 0 0 10px #333,0 40px 90px rgba(0,0,0,.75)}
-.dev-and iframe{width:412px;height:915px;transform:scale(.6068)}
-.dev-ios{left:50%;top:0;width:300px;height:652px;margin-left:-150px;border-radius:54px;box-shadow:0 0 0 11px #2A2826,0 0 0 12px #57524E,0 60px 120px rgba(0,0,0,.85);z-index:2}
-.dev-ios iframe{width:402px;height:874px;transform:scale(.7463)}
-.dev-label{position:absolute;bottom:-44px;left:0;right:0;text-align:center;font-size:13px;color:var(--l2)}
-.stage{transform-origin:top center}
-body{overflow-x:hidden}
-/* sections */
-section.block{padding:128px 0 0}
-h2{margin:0;font-size:clamp(34px,4.4vw,52px);line-height:1.05;font-weight:700;letter-spacing:-.03em;text-wrap:balance}
-.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:16px;margin-top:32px}
-.app{position:relative;padding:28px;display:flex;flex-direction:column;gap:12px;min-height:320px;text-decoration:none;transition:transform .35s cubic-bezier(.2,.9,.3,1.2),box-shadow .35s}
-.app:hover{transform:translateY(-4px);box-shadow:inset 0 .5px 0 rgba(255,255,255,.18),0 30px 60px rgba(0,0,0,.6)}
-.app.featured{background:radial-gradient(80% 70% at 100% 0%,rgba(224,32,58,.30),rgba(0,0,0,0) 70%),var(--s1)}
-.app .tag{font:600 11px/13px var(--font);letter-spacing:.8px;text-transform:uppercase;color:var(--l2)}
-.app h3{margin:0;font-size:28px;line-height:34px;font-weight:700}
-.app p{margin:0;font-size:15px;line-height:20px;color:var(--l2)}
-.app ul{margin:0;padding-left:18px;font-size:15px;line-height:22px;color:var(--l2)}
-.app .go{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
-.app .go b{font-size:17px;color:var(--red-text)}
-.app .qr{width:84px;height:84px;border-radius:12px;background:#fff;padding:6px}
-@media (hover:none){.app .qr{display:none}}
-.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:16px;margin-top:32px}
-.feat .card{padding:24px;display:flex;flex-direction:column;gap:8px}
-.feat h4{margin:0;font-size:20px;line-height:25px;font-weight:600}
-.feat p{margin:0;font-size:15px;line-height:20px;color:var(--l2)}
-.ai{display:flex;align-items:center;gap:56px;flex-wrap:wrap}
-.head{width:280px;height:280px;border-radius:50%;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(circle at 38% 30%,#2C2C30,#0E0E10 70%);box-shadow:0 0 140px rgba(224,32,58,.35),inset 0 0 0 .5px rgba(255,255,255,.14)}
-.head img{width:72px}
-.marks{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-top:28px}
-.marks .ic{width:112px;height:112px;border-radius:25px}
-footer{padding:120px 0 calc(48px + env(safe-area-inset-bottom))}
-.note{margin-top:20px;font-size:13px;line-height:18px;color:var(--l3);max-width:760px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.dev .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.dev figcaption{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:22px;color:var(--g1)}
+.dev figcaption b{font-family:var(--d);font-weight:400;font-size:18px;color:var(--red-hi);letter-spacing:.02em}
+/* iPhone 16 Pro */
+.ios{--w:402;--h:874;--s:.8;left:604px;top:0;z-index:3}
+.ios .body{position:relative;padding:11px;border-radius:63px;background:linear-gradient(135deg,#6E6A66,#2E2C2A 22%,#45413D 50%,#2A2826 78%,#6A6662);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),inset 0 0 0 3px #111,0 50px 100px rgba(0,0,0,.8),0 0 0 1px rgba(0,0,0,.6)}
+.ios .scr{border-radius:52px;box-shadow:0 0 0 1px #000}
+.ios .island{position:absolute;left:50%;top:9px;width:100px;height:29px;margin-left:-50px;border-radius:16px;background:#000;z-index:5;pointer-events:none}
+.ios .k{position:absolute;width:4px;border-radius:2px;background:linear-gradient(90deg,#57534F,#2A2826)}
+.ios .k1{left:-3px;top:128px;height:26px}.ios .k2{left:-3px;top:176px;height:50px}.ios .k3{left:-3px;top:238px;height:50px}
+.ios .k4{right:-3px;top:196px;height:80px;background:linear-gradient(270deg,#57534F,#2A2826)}.ios .k5{right:-3px;top:420px;height:44px;background:linear-gradient(270deg,#57534F,#2A2826)}
+/* Pixel 9 Pro */
+.px{--w:412;--h:915;--s:.7;left:940px;top:78px;z-index:2}
+.px .body{position:relative;padding:10px;border-radius:50px;background:linear-gradient(160deg,#5B5E63,#1E1F22 18%,#2B2D31 60%,#4A4D52);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 0 0 3px #0B0B0C,0 50px 100px rgba(0,0,0,.8)}
+.px .scr{border-radius:40px}
+.px .cam{position:absolute;left:50%;top:13px;width:13px;height:13px;margin-left:-6.5px;border-radius:50%;background:#050506;box-shadow:inset 0 0 0 2px #1A1A1C;z-index:5;pointer-events:none}
+.px .k{position:absolute;right:-3px;width:4px;border-radius:2px;background:linear-gradient(270deg,#6A6D72,#2B2D31)}
+.px .k1{top:150px;height:44px}.px .k2{top:220px;height:92px}
+/* Browser */
+.web{--w:1280;--h:800;--s:.56;left:0;top:128px;z-index:1}
+.web .body{border-radius:14px;overflow:hidden;background:#1C1C1E;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 50px 100px rgba(0,0,0,.8)}
+.web .bar{display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;background:#232326;border-bottom:1px solid #000}
+.web .bar i{width:12px;height:12px;border-radius:50%;flex:none}
+.web .bar i:nth-child(1){background:#FF5F57}.web .bar i:nth-child(2){background:#FEBC2E}.web .bar i:nth-child(3){background:#28C840}
+.web .url{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;height:28px;margin:0 60px 0 40px;border-radius:8px;background:#141416;font:500 12px var(--t);color:var(--g1);min-width:0;overflow:hidden;white-space:nowrap}
+.web .url svg{flex:none}
+.webposter{position:absolute;inset:0;background:radial-gradient(70% 90% at 75% 80%,rgba(224,18,46,.35),transparent 70%),#000;overflow:hidden}
+.webposter .wn{position:absolute;left:6%;top:12%;font-size:clamp(28px,7.6vw,64px);line-height:.88}
+.webposter img{position:absolute;right:-6%;bottom:4%;width:64%}
+.webposter .cap{position:absolute;left:6%;bottom:9%;color:var(--g1)}
+
+/* app cards */
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(48px,6vw,88px)}
+.acard{position:relative;display:flex;flex-direction:column;gap:14px;padding:28px;border-radius:30px;background:var(--s1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);transition:transform .35s cubic-bezier(.3,1.3,.5,1),background .2s}
+.acard:hover{transform:translateY(-4px);background:#121215}
+.acard .row1{display:flex;align-items:baseline;gap:12px}
+.acard .n{font-family:var(--d);font-size:28px;color:var(--red-hi);line-height:1}
+.acard h3{font-size:clamp(40px,3.6vw,56px);line-height:.92}
+.acard p{color:var(--g1);font-size:15px;line-height:1.5}
+.acard ul{list-style:none;display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--g1)}
+.acard li{display:flex;gap:10px;align-items:baseline}
+.acard li::before{content:"✦";color:var(--red-hi);font-size:10px;flex:none}
+.acard .open{margin-top:auto;display:flex;align-items:center;gap:18px;padding-top:12px;border-top:1px solid var(--line)}
+.acard .qr{width:104px;height:104px;border-radius:14px;background:#fff;padding:8px;flex:none}
+.acard .qrt{display:flex;flex-direction:column;gap:8px}
+.acard .qrt .cap{color:#fff}
+.acard .qrt b{font:800 13px var(--t);letter-spacing:.06em;color:var(--red-hi);text-transform:uppercase}
+.acard .mob{display:none}
+.acard.hot{background:var(--redcard)}
+.acard.hot .n{color:#fff}
+.acard.hot li::before{color:#fff}
+.acard.hot p,.acard.hot ul{color:rgba(255,255,255,.9)}
+.acard.hot .open{border-top-color:rgba(255,255,255,.25)}
+.acard.hot .qrt b{color:#fff}
+.note{margin-top:18px;font-size:13px;line-height:1.5;color:var(--g2);max-width:760px}
+
+/* screens gallery */
+.gal{margin-top:clamp(40px,5vw,72px);display:flex;flex-direction:column;gap:22px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.gal .track{animation-duration:90s}
+.gal .r2 .track{animation-direction:reverse;animation-duration:80s}
+.gal:hover .track{animation-play-state:paused}
+.shot{flex:none;width:clamp(170px,17vw,240px);margin-right:clamp(14px,1.6vw,22px)}
+.shot .ph{position:relative;aspect-ratio:480/1044;border-radius:clamp(26px,2.6vw,36px);background:var(--s1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 24px 50px rgba(0,0,0,.6);overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.shot img.in{opacity:1}
+.shot figcaption{display:flex;gap:8px;margin-top:12px;font:700 11px var(--t);letter-spacing:.14em;text-transform:uppercase;color:var(--g2)}
+.shot figcaption b{color:var(--red-hi)}
+
+/* inside */
+.bento{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px;margin-top:clamp(40px,5vw,72px)}
+.tile{position:relative;border-radius:32px;background:var(--s1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);padding:clamp(24px,2.6vw,36px);overflow:hidden;display:flex;flex-direction:column;gap:14px}
+.tile.tall{grid-row:span 2}
+.tile h3{font-size:clamp(38px,4vw,60px);line-height:.9}
+.tile p{color:var(--g1);font-size:15px;line-height:1.5;max-width:460px}
+.tile .cap.g{margin-bottom:2px}
+.la{position:relative;margin-top:auto;padding-top:28px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.la::before{content:"";position:absolute;left:-10%;right:-10%;bottom:-40%;height:120%;background:radial-gradient(closest-side,rgba(224,18,46,.25),transparent);pointer-events:none}
+.di-c{position:relative;display:flex;align-items:center;justify-content:space-between;width:250px;height:44px;padding:0 16px 0 8px;border-radius:22px;background:#000;box-shadow:0 0 0 1px #1E1E20}
+.di-c .b{width:28px;height:28px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center}
+.di-c .b img{width:14px}
+.di-c .m{font-family:var(--d);font-size:20px;color:var(--red-hi)}
+.di-x{position:relative;width:min(100%,440px);border-radius:46px;background:#000;box-shadow:0 0 0 1px #1E1E20,0 30px 70px rgba(0,0,0,.7);padding:20px 20px 18px}
+.di-x .hd{display:flex;align-items:center;gap:12px}
+.di-x .b{width:42px;height:42px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;flex:none}
+.di-x .b img{width:20px}
+.di-x .who{flex:1;min-width:0}
+.di-x .who b{display:block;font:700 15px var(--t)}
+.di-x .who span{font:500 13px var(--t);color:var(--g2)}
+.di-x .eta{font-family:var(--d);font-size:42px;line-height:1;color:var(--red-hi)}
+.di-x .bar{height:5px;border-radius:3px;background:#2A2A2D;margin:16px 0;overflow:hidden}
+.di-x .bar i{display:block;height:100%;width:72%;border-radius:3px;background:var(--red-hi);animation:prog 6s ease-in-out infinite alternate}
+@keyframes prog{from{width:58%}to{width:78%}}
+.di-x .act{display:flex;gap:8px}
+.di-x .act span{flex:1;height:44px;border-radius:22px;background:#1F1F21;display:flex;align-items:center;justify-content:center;gap:6px;font:700 13px var(--t)}
+.di-x .act span.w{background:#fff;color:#000;font-family:var(--d);font-weight:400;font-size:20px;letter-spacing:.12em}
+.lbl{font:700 10px var(--t);letter-spacing:.14em;text-transform:uppercase;color:var(--g3)}
+.usdt{font-size:clamp(46px,5vw,76px);line-height:.9;margin-top:auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{height:34px;padding:0 14px;border-radius:17px;background:var(--s3);display:inline-flex;align-items:center;gap:6px;font:600 13px var(--t);white-space:nowrap}
+.chip.on{background:#fff;color:#000}
+.chip.ol{background:transparent;box-shadow:inset 0 0 0 1px #3A3A3D}
+.lock{display:inline-flex;align-items:center;gap:8px;font:600 13px var(--t)}
+.ring{width:18px;height:18px;border-radius:50%;background:conic-gradient(var(--red-hi) 0 82%,#2A2A2D 0);-webkit-mask:radial-gradient(circle,transparent 5.5px,#000 6px);mask:radial-gradient(circle,transparent 5.5px,#000 6px)}
+.mini-disc{width:72px;height:72px;border-radius:50%;background:radial-gradient(120% 120% at 35% 25%,#FF4D63,#C10E27 45%,#5A0612 100%);box-shadow:inset 0 -6px 16px rgba(0,0,0,.45),inset 0 4px 8px rgba(255,255,255,.25),0 16px 34px rgba(224,18,46,.4);display:flex;align-items:center;justify-content:center;flex:none}
+.mini-disc img{width:31px}
+.tile .more{margin-top:auto;font:800 13px var(--t);letter-spacing:.06em;text-transform:uppercase;color:var(--red-hi)}
+.lockclock{position:relative;text-align:center;margin-bottom:6px}
+.lockclock span{display:block;font:600 15px var(--t);color:var(--g1)}
+.lockclock b{display:block;font:700 clamp(72px,7.4vw,112px)/1 var(--t);letter-spacing:-.04em;background:linear-gradient(#fff,rgba(255,255,255,.55));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ai h2.big{font-size:clamp(54px,6.6vw,104px)}
+
+/* AI */
+.ai{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,5vw,80px);align-items:center}
+.disc-wrap{position:relative;aspect-ratio:1;display:flex;align-items:center;justify-content:center}
+.disc-wrap::before{content:"";position:absolute;inset:-12%;border-radius:50%;background:radial-gradient(closest-side,rgba(224,18,46,.5),transparent);pointer-events:none}
+.disc-wrap .ask{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:clamp(160px,22vw,330px);line-height:.8;pointer-events:none;-webkit-text-stroke:1.5px rgba(255,255,255,.12);color:transparent}
+.disc{position:relative;width:72%;aspect-ratio:1;border-radius:50%;background:radial-gradient(120% 120% at 35% 25%,#FF4D63,#C10E27 45%,#5A0612 100%);box-shadow:inset 0 -24px 60px rgba(0,0,0,.45),inset 0 14px 30px rgba(255,255,255,.25),0 60px 120px rgba(224,18,46,.45);display:flex;align-items:center;justify-content:center;animation:breathe 3s ease-in-out infinite}
+.disc::after{content:"";position:absolute;left:18%;top:9%;width:40%;height:22%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.35),transparent);transform:rotate(-24deg);pointer-events:none}
+.disc img{width:43%;filter:drop-shadow(0 10px 16px rgba(0,0,0,.35))}
+@keyframes breathe{50%{transform:scale(1.03)}}
+.sugs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:30px}
+.sug{border-radius:22px;background:var(--s2);padding:16px;min-height:120px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.sug .d{font-size:22px;color:var(--red-hi)}
+.sug b{display:block;font:700 15px/1.25 var(--t)}
+.sug span{font:500 12px var(--t);color:var(--g2)}
+.chat{margin-top:26px;display:flex;flex-direction:column;gap:12px}
+.bub{align-self:flex-end;max-width:340px;background:#fff;color:#000;border-radius:22px 22px 6px 22px;padding:12px 16px;font:500 15px/1.4 var(--t)}
+.rep{max-width:480px;font-size:15px;line-height:1.5;color:var(--g1)}
+
+/* brand */
+.marks{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(40px,5vw,72px)}
+.mk{position:relative;border-radius:30px;background:var(--s1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;overflow:hidden;min-height:260px}
+.mk.wmk{background:var(--redcard)}
+.mk.wmk img{width:78%;max-width:440px;margin:auto 0}
+.mk .ico{width:min(100%,150px);aspect-ratio:1;border-radius:22.5%;margin:auto;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+.mk .cap{color:var(--g1)}
+.mk.wmk .cap{color:#fff}
+
+/* research */
+.research{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,4vw,64px);align-items:end;padding:clamp(28px,3vw,44px) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.research p{font-family:var(--d);text-transform:uppercase;font-size:clamp(28px,3vw,44px);line-height:1}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stat{border-left:2px solid #333;padding-left:14px}
+.stat:first-child{border-left-color:var(--red)}
+.stat b{display:block;font-family:var(--d);font-weight:400;font-size:clamp(36px,4vw,60px);line-height:1}
+.stat span{display:block;margin-top:8px;color:var(--g2)}
+
+/* final */
+.final{position:relative;padding-top:clamp(110px,13vw,200px);text-align:center;overflow:hidden}
+.final h2{position:relative;font-size:clamp(60px,9.4vw,150px);line-height:.86}
+.fstage{position:relative;margin-top:clamp(56px,7vw,110px)}
+.final .ghost{position:absolute;left:50%;top:-14%;transform:translateX(-50%);font-size:clamp(96px,17vw,270px);line-height:.8;white-space:nowrap;pointer-events:none;-webkit-text-stroke:1.5px rgba(255,255,255,.2);color:transparent}
+.final .car{position:relative;width:min(92%,860px);margin:0 auto;filter:drop-shadow(0 40px 40px rgba(0,0,0,.7))}
+.final .floor{position:absolute;left:50%;bottom:-4%;width:min(100%,1000px);height:42%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(224,18,46,.55),transparent);pointer-events:none}
+.final .ctas{justify-content:center;margin-top:clamp(12px,2vw,24px)}
+footer{padding:clamp(80px,9vw,120px) 0 calc(40px + env(safe-area-inset-bottom))}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px 48px;align-items:flex-start;border-top:1px solid var(--line);padding-top:32px}
+footer .fwm{height:30px;width:auto}
+footer p{font-size:13px;line-height:1.55;color:var(--g2);max-width:620px}
+
+/* responsive */
+@media (max-width:1100px){
+  .cards3{grid-template-columns:minmax(0,1fr)}
+  .acard{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"r r" "h o" "p o" "u o";column-gap:28px}
+  .acard .row1{grid-area:r}.acard h3{grid-area:h}.acard p{grid-area:p}.acard ul{grid-area:u}
+  .acard .open{grid-area:o;border-top:0;padding-top:0;margin-top:0;flex-direction:column;align-items:flex-start;align-self:end}
+  .ai{grid-template-columns:minmax(0,1fr)}
+  .disc-wrap{max-width:440px;width:100%;margin:0 auto}
+  .marks{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .mk.wmk{grid-column:1/-1}
+  .research{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:899px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr)}
+  h1.mega{font-size:clamp(84px,19vw,176px)}
+  .drop{margin-top:clamp(120px,22vw,210px)}
+  .stage-wrap{margin-top:36px}
+  .stage{width:auto;height:auto;display:grid;grid-template-columns:1fr 1fr;gap:28px 14px;transform:none!important}
+  .dev{position:relative;left:auto;top:auto}
+  .dev iframe{display:none}
+  .dev .scr{width:100%;height:auto;aspect-ratio:var(--w)/var(--h)}
+  .web{grid-column:1/-1;order:3}
+  .ios .body{padding:6px;border-radius:38px}.ios .scr{border-radius:32px}
+  .ios .island{top:6px;width:54px;height:16px;margin-left:-27px;border-radius:9px}
+  .ios .k1{top:70px;height:14px}.ios .k2{top:96px;height:28px}.ios .k3{top:130px;height:28px}.ios .k4{top:110px;height:44px}.ios .k5{display:none}
+  .px .body{padding:6px;border-radius:30px}.px .scr{border-radius:24px}
+  .px .cam{top:8px;width:8px;height:8px;margin-left:-4px}
+  .px .k1{top:84px;height:24px}.px .k2{top:120px;height:50px}
+  .web .bar{height:34px;padding:0 10px;gap:6px}.web .bar i{width:9px;height:9px}
+  .web .url{margin:0 0 0 12px;height:22px;font-size:11px}
+  .dev figcaption{margin-top:14px;font-size:10px}
+  .dev figcaption b{font-size:15px}
+  .apps .ghostw{top:220px}
+  .acard{display:flex}
+  .acard .open{display:none}
+  .acard .mob{display:flex;margin-top:8px;width:100%}
+  .bento{grid-template-columns:minmax(0,1fr)}
+  .tile.tall{grid-row:auto}
+  .sugs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .sugs .sug:nth-child(3){display:none}
+}
+@media (max-width:560px){
+  .hero-meta{margin-bottom:16px}
+  h1.mega{font-size:min(25.5vw,150px);line-height:.9}
+  .drop{margin-top:min(44vw,200px)}
+  .drop .car{width:124%;right:-17%;top:max(-46vw,-210px)}
+  .drop .ghost{top:max(-46vw,-210px);font-size:max(42vw,150px)}
+  .drop .bot{flex-direction:column;align-items:flex-start;gap:14px}
+  .drop{min-height:268px}
+  .ctas .pill{flex:1 1 100%}
+  .marks{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .mk{padding:14px;min-height:0;border-radius:22px;gap:12px}
+  .mk:not(.wmk) .cap{font-size:9px}
+  .mk.wmk{min-height:200px}
+  .stats .stat span{font-size:9px}
+  .di-x{padding:16px 14px 14px;border-radius:36px}
+  .di-x .eta{font-size:34px}
+  .di-x .act span{font-size:12px}
+  .final .ctas .pill{flex:1 1 100%}
+  footer .wrap{flex-direction:column}
+}
+@media (hover:none){.gal .track{animation-play-state:running!important}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .gal{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
+  .gal [aria-hidden=true]{display:none}
+}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Bouncer home"><img src="hub/app-icon-b-black.webp" alt=""><img src="brand/bouncer-white.svg" alt="Bouncer" style="height:26px"></a>
-    <nav class="sections" aria-label="Sections"><a href="#apps">Apps</a><a href="#inside">Inside</a><a href="#ai">Bouncer AI</a><a href="#brand">Brand</a><a href="#research">Research</a></nav>
-    <a class="btn btn-wa" href="https://wa.me/message/DEKQZTQJFDX2L1" target="_blank" rel="noopener noreferrer">Rent on WhatsApp</a>
+    <a class="brand" href="#top" aria-label="Bouncer, back to top"><img class="ic" src="hub/app-icon-b-red.webp" alt="" width="34" height="34"><img class="wm" src="brand/bouncer-white.svg" alt="Bouncer" width="58" height="24"></a>
+    <nav class="sec" aria-label="Sections"><a href="#apps">Apps</a><a href="#screens">Screens</a><a href="#inside">Inside</a><a href="#ai">Bouncer AI</a><a href="#brand">Brand</a></nav>
+    <a class="pill pill-w" href="https://wa.me/message/DEKQZTQJFDX2L1" target="_blank" rel="noopener noreferrer"><svg class="wa-dot" viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/><path fill="#fff" d="M8.6 7.3c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.8.9c.3.1.5.2.5.3.1.1.1.7-.2 1.4-.3.6-1.5 1.3-2 1.3-.6.1-1.2.3-4-.8-3.4-1.4-5.5-4.9-5.7-5.1-.2-.2-1.3-1.8-1.3-3.4 0-1.6.8-2.4 1.1-2.7Z"/></svg>Rent on WhatsApp</a>
   </div>
 </header>
 
 <main id="top">
+  <!-- HERO -->
   <section class="hero">
     <div class="wrap">
-      <span class="kicker">Progress preview · 1 December 2026</span>
-      <h1>Dubai’s most wanted keys, delivered.</h1>
-      <p class="lede">Rolls-Royce, Lamborghini, Ferrari and G-Class at your door, paid by Apple Pay, card or crypto, with Bouncer AI as your concierge. All three apps are live below: tap around.</p>
-      <div class="ctas">
-        <a class="btn btn-white" href="iphone/">Open the iPhone app</a>
-        <a class="btn btn-glass" href="#apps">All three apps</a>
-      </div>
-      <div class="stage" aria-label="Live previews of the three apps">
-        <div class="dev dev-web">
-          <div class="bar"><i></i><i></i><i></i><span>bouncer · website</span></div>
-          <div class="screen"><img class="poster" src="hub/hero-cullinan-desert.webp" alt=""><iframe title="Bouncer website" data-src="web/" loading="lazy" tabindex="-1"></iframe></div>
-          <span class="dev-label">Website</span>
+      <div>
+        <div class="hero-meta">
+          <span class="cap live">Live preview · ends in <span class="num" data-countdown>03:42:11</span></span>
+          <span class="cap g">iPhone · Android · Web</span>
         </div>
-        <div class="dev dev-ios"><img class="poster" src="hub/ed-marina-night.webp" alt=""><iframe title="Bouncer iPhone app" data-src="iphone/" loading="lazy"></iframe></div>
-        <div class="dev dev-and"><img class="poster" src="hub/ed-palm-gtc.webp" alt=""><iframe title="Bouncer Android app" data-src="android/" loading="lazy" tabindex="-1"></iframe></div>
+        <h1 class="mega d" aria-label="Dubai’s most wanted keys."><span>Dubai’s</span><span>most</span><span>wanted</span><span class="red">keys.</span></h1>
+        <p class="lede">Rolls-Royce, Lamborghini, Ferrari and G-Class, delivered to your door in 45 minutes. Pay with Apple Pay, card or crypto. One nightly drop. All three apps are live on this page.</p>
+        <div class="ctas">
+          <a class="pill pill-w" href="#apps">Try it live <span class="arrow">↓</span></a>
+          <a class="pill pill-s" href="iphone/">Open the iPhone app <span class="arrow">→</span></a>
+        </div>
       </div>
+      <a class="drop" href="iphone/" aria-label="Tonight’s drop: Lamborghini Urus S, AED 2,600 a day. Open the iPhone app">
+        <span class="ghost d" aria-hidden="true">Urus</span>
+        <img class="car" src="hub/car-urus.webp" alt="" width="1087" height="521" fetchpriority="high">
+        <div class="bot">
+          <div>
+            <div class="cap">Lamborghini · 1 of 2 left</div>
+            <div class="name d">Urus S</div>
+            <div class="price"><b>AED 2,600</b> / day</div>
+          </div>
+          <span class="go">BOOK IT <span class="arrow">→</span></span>
+        </div>
+      </a>
     </div>
   </section>
 
-  <section class="block" id="apps">
+  <!-- TICKER -->
+  <div class="tapes" aria-hidden="true">
+    <div class="tape t2"><div class="track"><span>Rolls-Royce <i>✦</i> Lamborghini <i>✦</i> Ferrari <i>✦</i> McLaren <i>✦</i> Mercedes-AMG <i>✦</i> Bentley <i>✦</i> Porsche <i>✦</i> Range Rover <i>✦</i> Maybach <i>✦</i> </span><span>Rolls-Royce <i>✦</i> Lamborghini <i>✦</i> Ferrari <i>✦</i> McLaren <i>✦</i> Mercedes-AMG <i>✦</i> Bentley <i>✦</i> Porsche <i>✦</i> Range Rover <i>✦</i> Maybach <i>✦</i> </span></div></div>
+    <div class="tape t1"><div class="track"><span>Delivered in 45 min <i>✦</i> Pay with USDT <i>✦</i> 24/7 on WhatsApp <i>✦</i> Tonight’s drop: Urus S <i>✦</i> Apple Pay first <i>✦</i> Bouncer AI <i>✦</i> </span><span>Delivered in 45 min <i>✦</i> Pay with USDT <i>✦</i> 24/7 on WhatsApp <i>✦</i> Tonight’s drop: Urus S <i>✦</i> Apple Pay first <i>✦</i> Bouncer AI <i>✦</i> </span></div></div>
+  </div>
+
+  <!-- APPS -->
+  <section class="blk apps" id="apps">
+    <span class="ghostw d" aria-hidden="true">Live</span>
+    <div class="wrap" style="position:relative">
+      <div class="headrow">
+        <div>
+          <div class="sh"><span class="idx">01</span><span class="rule"></span><span class="cap g">Three ways in</span></div>
+          <h2 class="big d">Tap around.<br>It’s <span class="red">live.</span></h2>
+        </div>
+        <p class="sub">These are the real builds, running right here. Click through a booking on the iPhone, the Android app and the website, or scan a code to open one on your phone.</p>
+      </div>
+      <div class="stage-wrap">
+        <div class="stage" aria-label="Live previews of the three apps">
+          <figure class="dev web">
+            <div class="body">
+              <div class="bar"><i></i><i></i><i></i><span class="url"><svg width="10" height="12" viewBox="0 0 10 12" aria-hidden="true"><path fill="#8E8E93" d="M2 5V3.5a3 3 0 0 1 6 0V5h.5c.8 0 1.5.7 1.5 1.5v4c0 .8-.7 1.5-1.5 1.5h-7C.7 12 0 11.3 0 10.5v-4C0 5.7.7 5 1.5 5H2Zm1.3 0h3.4V3.5a1.7 1.7 0 0 0-3.4 0V5Z"/></svg>bouncer-demo / web</span></div>
+              <div class="scr">
+                <a class="webposter" href="web/" aria-label="Open the website"><span class="wn d">Dubai’s most<br>wanted <span class="red">keys.</span></span><img src="hub/car-cullinan.webp" alt="" width="1051" height="572" loading="lazy"><span class="cap">Website · tap to open</span></a>
+                <iframe title="Bouncer website, live" data-src="web/" tabindex="-1"></iframe>
+              </div>
+            </div>
+            <figcaption><b>03</b><span class="cap">Website</span></figcaption>
+          </figure>
+          <figure class="dev ios">
+            <div class="body">
+              <i class="k k1"></i><i class="k k2"></i><i class="k k3"></i><i class="k k4"></i><i class="k k5"></i>
+              <div class="scr">
+                <a href="iphone/" aria-label="Open the iPhone app"><img class="poster" src="hub/screens/03-drops.webp" alt="" width="480" height="1044" loading="lazy"></a>
+                <iframe title="Bouncer iPhone app, live" data-src="iphone/"></iframe>
+                <i class="island"></i>
+              </div>
+            </div>
+            <figcaption><b>01</b><span class="cap">iPhone 16 Pro</span></figcaption>
+          </figure>
+          <figure class="dev px">
+            <div class="body">
+              <i class="k k1"></i><i class="k k2"></i>
+              <div class="scr">
+                <a href="android/" aria-label="Open the Android app"><img class="poster" src="hub/screens/04-car.webp" alt="" width="480" height="1044" loading="lazy"></a>
+                <iframe title="Bouncer Android app, live" data-src="android/" tabindex="-1"></iframe>
+                <i class="cam"></i>
+              </div>
+            </div>
+            <figcaption><b>02</b><span class="cap">Pixel 9 Pro</span></figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="cards3">
+        <a class="acard hot" href="iphone/">
+          <div class="row1"><span class="n">01</span><span class="cap">iOS 26 · SwiftUI</span></div>
+          <h3 class="d">iPhone</h3>
+          <p>The flagship. Native feel, Liquid Glass tab bar, Bouncer AI one tap away.</p>
+          <ul><li>Live Activity on the Lock Screen and in the Dynamic Island</li><li>Sign in with Apple, Apple Pay first</li><li>Live delivery map with a handover code</li></ul>
+          <div class="open"><img class="qr" src="hub/qr-iphone.svg" alt="QR code that opens the iPhone app" width="104" height="104" loading="lazy"><div class="qrt"><span class="cap">Open on your phone</span><span class="cap" style="opacity:.8">Point your camera here</span><b>Or open here →</b></div></div>
+          <span class="mob pill pill-w">Open the iPhone app <span class="arrow">→</span></span>
+        </a>
+        <a class="acard" href="android/">
+          <div class="row1"><span class="n">02</span><span class="cap g">Android · Material 3</span></div>
+          <h3 class="d">Android</h3>
+          <p>Same garage, same drops, built to Google’s Material 3 Expressive.</p>
+          <ul><li>Google Pay first, crypto and card</li><li>Live Updates in the notification shade</li><li>Predictive back and edge-to-edge</li></ul>
+          <div class="open"><img class="qr" src="hub/qr-android.svg" alt="QR code that opens the Android app" width="104" height="104" loading="lazy"><div class="qrt"><span class="cap">Open on your phone</span><span class="cap g">Point your camera here</span><b>Or open here →</b></div></div>
+          <span class="mob pill pill-s">Open the Android app <span class="arrow">→</span></span>
+        </a>
+        <a class="acard" href="web/">
+          <div class="row1"><span class="n">03</span><span class="cap g">Website</span></div>
+          <h3 class="d">Web</h3>
+          <p>The shop window: tonight’s drop, the full garage and checkout.</p>
+          <ul><li>Crypto checkout with a rate lock</li><li>Prices in AED, USD and GBP</li><li>Hands off to WhatsApp, 24/7</li></ul>
+          <div class="open"><img class="qr" src="hub/qr-web.svg" alt="QR code that opens the website" width="104" height="104" loading="lazy"><div class="qrt"><span class="cap">Open on your phone</span><span class="cap g">Point your camera here</span><b>Or open here →</b></div></div>
+          <span class="mob pill pill-s">Open the website <span class="arrow">→</span></span>
+        </a>
+      </div>
+      <p class="note">On a phone each app runs full screen. Add it to your Home Screen for the full app feel.</p>
+    </div>
+  </section>
+
+  <!-- SCREENS -->
+  <section class="blk" id="screens">
     <div class="wrap">
-      <span class="kicker">Three ways in</span>
-      <h2>Pick a device. It all works.</h2>
-      <div class="grid3">
-        <a class="card app featured" href="iphone/">
-          <span class="tag">01 · iPhone</span>
-          <h3>The iPhone app</h3>
-          <ul><li>Live Activity on the Lock Screen and in the Dynamic Island</li><li>Sign in with Apple; Apple Pay or crypto with slide-to-pay</li><li>Live delivery map and Bouncer AI with voice</li></ul>
-          <div class="go"><b>Open the iPhone app →</b><img class="qr" src="hub/qr-iphone.svg" alt="QR code to open the iPhone app on a phone"></div>
-        </a>
-        <a class="card app" href="android/">
-          <span class="tag">02 · Android</span>
-          <h3>The Android app</h3>
-          <ul><li>Material 3 Expressive, same brand</li><li>Google Pay first, crypto and card</li><li>Live Updates in the notification shade</li></ul>
-          <div class="go"><b>Open the Android app →</b><img class="qr" src="hub/qr-android.svg" alt="QR code to open the Android app on a phone"></div>
-        </a>
-        <a class="card app" href="web/">
-          <span class="tag">03 · Web</span>
-          <h3>The website</h3>
-          <ul><li>Landing page and the full collection</li><li>Crypto checkout and confirmation</li><li>Prices in AED, USD and GBP</li></ul>
-          <div class="go"><b>Open the website →</b><img class="qr" src="hub/qr-web.svg" alt="QR code to open the website on a phone"></div>
-        </a>
+      <div class="headrow">
+        <div>
+          <div class="sh"><span class="idx">02</span><span class="rule"></span><span class="cap g">The designs</span></div>
+          <h2 class="big d">17 screens.<br>All <span class="red">killer.</span></h2>
+        </div>
+        <p class="sub">From the welcome story to the keys in your hand: drops, booking, Apple Pay and crypto, live delivery, Bouncer AI, and the Lock Screen.</p>
       </div>
-      <p class="note">On a computer each app opens in a device frame with a menu of user journeys. On a phone it runs full screen; add it to your Home Screen for the app feel.</p>
+    </div>
+    <div class="gal" data-gal>
+      <div class="r1"><div class="track">
+        <div style="display:flex"><figure class="shot"><div class="ph"><img data-src="hub/screens/01-welcome.webp" alt="Welcome: Dubai’s most wanted keys" width="480" height="1044"></div><figcaption><b>01</b>Welcome</figcaption></figure><figure class="shot"><div class="ph"><img data-src="hub/screens/03-drops.webp" alt="Drops: tonight’s drop" width="480" height="1044"></div><figcaption><b>03</b>Drops</figcaption></figure><figure class="shot"><div class="ph"><img data-src="hub/screens/04-car.webp" alt="Car detail: Cullinan Black Badge" width="480" height="1044"></div><figcaption><b>04</b>Car</figcaption></figure><figure class="shot"><div class="ph"><img data-src="hub/screens/05-book.webp" alt="Pick your dates" width="480" height="1044"></div><figcaption><b>05</b>Book</figcaption></figure><figure class="shot"><div class="ph"><img data-src="hub/screens/06-checkout.webp" alt="Review and pay" width="480" height="1044"></div><figcaption><b>06</b>Checkout</figcaption></figure><figure class="shot"><div class="ph"><img data-src="hub/screens/07-crypto.webp" alt="Pay with crypto" width="480" height="1044"></div><figcaption><b>07</b>Crypto</figcaption></figure><figure class="shot"><div class="ph"><img data-src="hub/screens/08-confirmed.webp" alt="Confirmed: it’s yours" width="480" height="1044"></div><figcaption><b>08</b>Confirmed</figcaption></figure><figure class="shot"><div class="ph"><img data-src="hub/screens/02-code.webp" alt="Enter the code" width="480" height="1044"></div><figcaption><b>02</b>Code</figcaption></figure><figure class="shot"><div class="ph"><img data-src="hub/screens/14-wallet.webp" alt="Wallet" width="480" height="1044"></div><figcaption><b>14</b>Wallet</figcaption></figure></div>
+        <div style="display:flex" aria-hidden="true"><figure class="shot"><div class="ph"><img data-src="hub/screens/01-welcome.webp" alt="" width="480" height="1044"></div><figcaption><b>01</b>Welcome</figcaption></figure><figure class="shot"><div class="ph"><img data-src="hub/screens/03-drops.webp" alt="" width="480" height="1044"></div><figcaption><b>03</b>Drops</figcaption></figure><figure class="shot"><div class="ph"><img data-src="hub/screens/04-car.webp" alt="" width="480" height="1044"></div><figcaption><b>04</b>Car</figcaption></figure><figure class="shot"><div class="ph"><img data-src="hub/screens/05-book.webp" alt="" width="480" height="1044"></div><figcaption><b>05</b>Book</figcaption></figure><figure class="shot"><div class="ph"><img data-src="hub/screens/06-checkout.webp" alt="" width="480" height="1044"></div><figcaption><b>06</b>Checkout</figcaption></figure><figure class="shot"><div class="ph"><img data-src="hub/screens/07-crypto.webp" alt="" width="480" height="1044"></div><figcaption><b>07</b>Crypto</figcaption></figure><figure class="shot"><div class="ph"><img data-src="hub/screens/08-confirmed.webp" alt="" width="480" height="1044"></div><figcaption><b>08</b>Confirmed</figcaption></figure><figure class="shot"><div class="ph"><img data-src="hub/screens/02-code.webp" alt="" width="480" height="1044"></div><figcaption><b>02</b>Code</figcaption></figure><figure class="shot"><div class="ph"><img data-src="hub/screens/14-wallet.webp" alt="" width="480" height="1044"></div><figcaption><b>14</b>Wallet</figcaption></figure></div>
+      </div></div>
+      <div class="r2"><div class="track">
+        <div style="display:flex"><figure class="shot"><div class="ph"><img data-src="hub/screens/09-trips.webp" alt="Trips: live delivery card" width="480" height="1044"></div><figcaption><b>09</b>Trips</figcaption></figure><figure class="shot"><div class="ph"><img data-src="hub/screens/10-live.webp" alt="Live delivery map" width="480" height="1044"></div><figcaption><b>10</b>Live delivery</figcaption></figure><figure class="shot"><div class="ph"><img data-src="hub/screens/11-ai.webp" alt="Bouncer AI" width="480" height="1044"></div><figcaption><b>11</b>Bouncer AI</figcaption></figure><figure class="shot"><div class="ph"><img data-src="hub/screens/12-ai-chat.webp" alt="Bouncer AI chat" width="480" height="1044"></div><figcaption><b>12</b>AI chat</figcaption></figure><figure class="shot"><div class="ph"><img data-src="hub/screens/13-voice.webp" alt="Voice mode" width="480" height="1044"></div><figcaption><b>13</b>Voice</figcaption></figure><figure class="shot"><div class="ph"><img data-src="hub/screens/15-profile.webp" alt="Profile" width="480" height="1044"></div><figcaption><b>15</b>Profile</figcaption></figure><figure class="shot"><div class="ph"><img data-src="hub/screens/16-lock-screen.webp" alt="Lock Screen Live Activity" width="480" height="1044"></div><figcaption><b>16</b>Lock Screen</figcaption></figure><figure class="shot"><div class="ph"><img data-src="hub/screens/17-dynamic-island.webp" alt="Dynamic Island and app icons" width="480" height="1044"></div><figcaption><b>17</b>Dynamic Island</figcaption></figure></div>
+        <div style="display:flex" aria-hidden="true"><figure class="shot"><div class="ph"><img data-src="hub/screens/09-trips.webp" alt="" width="480" height="1044"></div><figcaption><b>09</b>Trips</figcaption></figure><figure class="shot"><div class="ph"><img data-src="hub/screens/10-live.webp" alt="" width="480" height="1044"></div><figcaption><b>10</b>Live delivery</figcaption></figure><figure class="shot"><div class="ph"><img data-src="hub/screens/11-ai.webp" alt="" width="480" height="1044"></div><figcaption><b>11</b>Bouncer AI</figcaption></figure><figure class="shot"><div class="ph"><img data-src="hub/screens/12-ai-chat.webp" alt="" width="480" height="1044"></div><figcaption><b>12</b>AI chat</figcaption></figure><figure class="shot"><div class="ph"><img data-src="hub/screens/13-voice.webp" alt="" width="480" height="1044"></div><figcaption><b>13</b>Voice</figcaption></figure><figure class="shot"><div class="ph"><img data-src="hub/screens/15-profile.webp" alt="" width="480" height="1044"></div><figcaption><b>15</b>Profile</figcaption></figure><figure class="shot"><div class="ph"><img data-src="hub/screens/16-lock-screen.webp" alt="" width="480" height="1044"></div><figcaption><b>16</b>Lock Screen</figcaption></figure><figure class="shot"><div class="ph"><img data-src="hub/screens/17-dynamic-island.webp" alt="" width="480" height="1044"></div><figcaption><b>17</b>Dynamic Island</figcaption></figure></div>
+      </div></div>
     </div>
   </section>
 
-  <section class="block" id="inside">
+  <!-- INSIDE -->
+  <section class="blk" id="inside">
     <div class="wrap">
-      <span class="kicker">Inside</span>
-      <h2>Built like the apps people already love.</h2>
-      <div class="feat">
-        <div class="card"><h4>Live Activity</h4><p>Payment, booked, on the way and arrived: on the Lock Screen and in the Dynamic Island, without opening the app.</p></div>
-        <div class="card"><h4>To your door</h4><p>A live map, the chauffeur, the plate and a handover code, like the best ride apps.</p></div>
-        <div class="card"><h4>Pay your way</h4><p>Apple Pay or Google Pay first. USDT, USDC, BTC, ETH and SOL behind slide-to-pay.</p></div>
-        <div class="card"><h4>Native code</h4><p>A SwiftUI app with an ActivityKit widget, written to Apple’s Human Interface Guidelines.</p></div>
+      <div class="sh"><span class="idx">03</span><span class="rule"></span><span class="cap g">What’s inside</span></div>
+      <h2 class="big d">Built to <span class="red">flex.</span></h2>
+      <div class="bento">
+        <div class="tile tall">
+          <span class="cap g">Live Activity</span>
+          <h3 class="d">Track it from<br>the <span class="red">Lock Screen.</span></h3>
+          <p>Paid, booked, on the way, at your door. The delivery lives on the Lock Screen and in the Dynamic Island, with the driver’s ETA and the handover code. No need to open the app.</p>
+          <div class="la">
+            <div class="lockclock" aria-hidden="true"><span>Wednesday 2 December</span><b class="num">9:40</b></div>
+            <span class="lbl">Dynamic Island · compact</span>
+            <div class="di-c"><span class="b"><img src="hub/bouncer-b-white.svg" alt="" width="14" height="15"></span><span class="m">12 MIN</span></div>
+            <span class="lbl">Expanded</span>
+            <div class="di-x">
+              <div class="hd"><span class="b"><img src="hub/bouncer-b-white.svg" alt="" width="20" height="21"></span><span class="who"><b>Omar · Urus S</b><span>Arriving 09:52</span></span><span class="eta">12 MIN</span></div>
+              <div class="bar"><i></i></div>
+              <div class="act"><span>Message</span><span>Call</span><span class="w">4719</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="tile">
+          <span class="cap g">Crypto</span>
+          <p>Apple Pay comes first. Crypto sits behind it, with a 15-minute rate lock and a QR code for your wallet.</p>
+          <div class="usdt d num">3,723.62 <span class="red">USDT</span></div>
+          <div class="lock"><span class="ring"></span>Rate locked · 14:52 · Tron (TRC-20)</div>
+          <div class="chips"><span class="chip on">USDT</span><span class="chip">USDC</span><span class="chip">BTC</span><span class="chip">ETH</span><span class="chip">SOL</span></div>
+          <span class="lbl">Demo only · no real wallet addresses</span>
+        </div>
+        <a class="tile press" href="#ai">
+          <div style="display:flex;align-items:center;gap:16px"><span class="mini-disc"><img src="hub/bouncer-b-white.svg" alt="" width="31" height="33"></span><span class="cap g">Bouncer AI</span></div>
+          <h3 class="d">Books it in<br>the <span class="red">chat.</span></h3>
+          <p>Ask for a car, a budget or a vibe. It picks three, holds one, and passes you to a person on WhatsApp.</p>
+          <span class="more">Meet Bouncer AI ↓</span>
+        </a>
       </div>
     </div>
   </section>
 
-  <section class="block" id="ai">
+  <!-- AI -->
+  <section class="blk" id="ai">
     <div class="wrap ai">
-      <div class="head"><img src="hub/bouncer-b-red.svg" alt=""><span class="l2" style="font-size:13px">3D head in production</span></div>
-      <div style="flex:1 1 420px;display:flex;flex-direction:column;gap:14px">
-        <span class="kicker">Bouncer AI</span>
-        <h2>His face. Your concierge.</h2>
-        <p class="l2" style="margin:0;font-size:17px;line-height:24px">A 3D head-and-cap character of Bounce with the finish of Apple’s Memoji. It recommends cars, books them in the chat, talks in voice mode and hands you to the team on WhatsApp.</p>
+      <div class="disc-wrap">
+        <span class="ask d" aria-hidden="true">Ask</span>
+        <div class="disc"><img src="hub/bouncer-b-white.svg" alt="" width="190" height="204"></div>
+      </div>
+      <div>
+        <div class="sh"><span class="idx">04</span><span class="rule"></span><span class="cap g">Bouncer AI · good evening, Alex</span></div>
+        <h2 class="big d">What’s the <span class="red">plan</span> tonight?</h2>
+        <p class="sub">A concierge in every app. It recommends cars, books them in the chat, talks in voice mode and hands you to the team on WhatsApp when you want a person.</p>
+        <div class="chat">
+          <div class="bub">Something for 5 with golf bags. Tonight, Downtown.</div>
+          <p class="rep">Three that seat five with a proper boot, all free tonight in Downtown. Want me to hold one while you decide?</p>
+        </div>
+        <div class="sugs">
+          <div class="sug"><span class="d">01</span><div><b>Supercar for tonight</b><span>At your door by 9 pm</span></div></div>
+          <div class="sug"><span class="d">02</span><div><b>G-Class for the weekend</b><span>Fri to Sun</span></div></div>
+          <div class="sug"><span class="d">03</span><div><b>Under AED 2,000</b><span>Free tonight</span></div></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="block" id="brand">
+  <!-- BRAND -->
+  <section class="blk" id="brand">
     <div class="wrap">
-      <span class="kicker">The mark</span>
-      <h2>The script B, from the Bouncer Hub logo.</h2>
+      <div class="sh"><span class="idx">05</span><span class="rule"></span><span class="cap g">The mark</span></div>
+      <h2 class="big d">One <span class="red">B.</span><br>Everywhere.</h2>
       <div class="marks">
-        <img class="ic" src="hub/app-icon-b-black.webp" alt="App icon, black">
-        <img class="ic" src="hub/app-icon-b-red.webp" alt="App icon, red">
-        <img class="ic" src="hub/app-icon-b-white.webp" alt="App icon, white">
-        <img src="brand/bouncer-white.svg" alt="Bouncer wordmark" style="height:68px;margin-left:16px">
-      </div>
-      <div class="marks" style="margin-top:16px">
-        <img src="brand/bouncer-badge-oxblood.svg" alt="Bouncer circle badge, oxblood" style="width:112px">
-        <img src="brand/bouncer-badge-black.svg" alt="Bouncer circle badge, black" style="width:112px">
-        <img src="brand/bouncer-badge-white.svg" alt="Bouncer circle badge, white" style="width:112px">
-        <img src="brand/bouncer-badge-gold.svg" alt="Bouncer circle badge, gold" style="width:112px">
+        <div class="mk wmk"><span class="cap">Wordmark</span><img src="brand/bouncer-white.svg" alt="Bouncer script wordmark" width="1756" height="721" loading="lazy"><span class="cap">Script from the Bouncer Hub logo</span></div>
+        <div class="mk"><span class="cap">Red</span><img class="ico" src="hub/app-icon-b-red.webp" alt="App icon, red" width="512" height="512" loading="lazy"></div>
+        <div class="mk"><span class="cap">Dark</span><img class="ico" src="hub/app-icon-b-black.webp" alt="App icon, black" width="512" height="512" loading="lazy"></div>
+        <div class="mk"><span class="cap">Light</span><img class="ico" src="hub/app-icon-b-white.webp" alt="App icon, white" width="512" height="512" loading="lazy"></div>
       </div>
     </div>
   </section>
 
-  <section class="block" id="research">
-    <div class="wrap" style="display:flex;flex-direction:column;gap:16px">
-      <span class="kicker">How it was designed</span>
-      <h2 style="max-width:920px">2,450 screens from 437 of the best iPhone apps, distilled into one system.</h2>
-      <p class="l2" style="margin:0;max-width:720px;font-size:17px;line-height:24px">Onboarding, browsing, checkout, delivery tracking, AI assistants and design systems, studied on Mobbin. Bouncer follows where the best apps agree, and Apple’s guidelines everywhere.</p>
+  <!-- RESEARCH -->
+  <section class="blk" id="research">
+    <div class="wrap">
+      <div class="research">
+        <p>Built on a study of about 2,450 screens from 437 top apps on <span class="red">Mobbin.</span></p>
+        <div class="stats">
+          <div class="stat"><b class="num">2,450</b><span class="cap">Screens studied</span></div>
+          <div class="stat"><b class="num">437</b><span class="cap">Top apps</span></div>
+          <div class="stat"><b class="num">17</b><span class="cap">Screens designed</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL -->
+  <section class="final">
+    <div class="wrap">
+      <h2 class="d">Keys <span class="red">tonight?</span></h2>
+      <div class="fstage">
+        <span class="ghost d" aria-hidden="true">Cullinan</span>
+        <div class="floor"></div>
+        <img class="car" src="hub/car-cullinan.webp" alt="Rolls-Royce Cullinan Black Badge" width="1051" height="572" loading="lazy">
+      </div>
+      <div class="ctas">
+        <a class="pill pill-w" href="https://wa.me/message/DEKQZTQJFDX2L1" target="_blank" rel="noopener noreferrer">Rent on WhatsApp <span class="arrow">→</span></a>
+        <a class="pill pill-s" href="iphone/">Open the iPhone app <span class="arrow">→</span></a>
+      </div>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <a class="btn btn-wa" href="https://wa.me/message/DEKQZTQJFDX2L1" target="_blank" rel="noopener noreferrer">Rent on WhatsApp</a>
-    <p class="note">Preview only. No real payments are taken: crypto QR codes and wallet addresses are deliberately invalid. Car photos are AI-generated placeholders and prices are illustrative; USD and GBP use mid-market rates from 1 December 2026.</p>
+    <img class="fwm" src="brand/bouncer-white.svg" alt="Bouncer" width="73" height="30" loading="lazy">
+    <p>Demo preview, 2 December 2026. No real payments are taken, and the crypto QR codes and wallet addresses are deliberately invalid. Car photos are AI-generated placeholders. Prices are illustrative; USD and GBP use mid-market rates from 1 December 2026.</p>
   </div>
 </footer>
+
 <script>
-  // Scale the device stage to fit narrow screens.
-  const stage = document.querySelector('.stage');
+(() => {
+  // Countdown to midnight in Dubai (UTC+4).
+  const cd = document.querySelector('[data-countdown]');
+  const pad = (n) => String(n).padStart(2, '0');
+  const tick = () => {
+    const now = Date.now(), day = 864e5, off = 4 * 36e5;
+    let s = Math.floor((day - ((now + off) % day)) / 1000);
+    cd.textContent = `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`;
+  };
+  tick(); setInterval(tick, 1000);
+
+  const desktop = matchMedia('(min-width: 900px)');
+  // Scale the device stage to fit its column.
+  const stage = document.querySelector('.stage'), sw = stage.parentElement;
   const fit = () => {
-    const s = Math.min(1, (document.documentElement.clientWidth - 32) / 1080);
-    stage.style.transform = s < 1 ? `scale(${s})` : '';
-    stage.style.marginBottom = s < 1 ? `${Math.round(640 * s - 640 + 40)}px` : '';
+    if (!desktop.matches) { stage.style.transform = ''; sw.style.height = ''; return; }
+    const s = Math.min(1, sw.clientWidth / 1240);
+    stage.style.transform = `scale(${s})`;
+    stage.style.marginLeft = `${Math.max(0, (sw.clientWidth - 1240 * s) / 2)}px`;
+    sw.style.height = `${Math.ceil(800 * s)}px`;
   };
   fit(); addEventListener('resize', fit);
-  // Load the live apps into the device frames only on large screens.
-  if (window.matchMedia('(min-width: 900px)').matches) {
-    const frames = document.querySelectorAll('iframe[data-src]');
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        const f = e.target; f.src = f.dataset.src;
-        f.addEventListener('load', () => { setTimeout(() => { f.classList.add('on'); const p = f.parentElement.querySelector('.poster'); if (p) p.remove(); }, 400); }, { once: true });
-        io.unobserve(f);
-      });
-    }, { rootMargin: '200px' });
-    frames.forEach((f) => io.observe(f));
+
+  // Load the live apps into the frames only on large screens, when they come near.
+  if (desktop.matches && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const f = e.target; io.unobserve(f);
+      f.addEventListener('load', () => setTimeout(() => {
+        f.classList.add('on');
+        const p = f.parentElement.querySelector('.poster, .webposter');
+        if (p) (p.closest('a') || p).remove();
+      }, 400), { once: true });
+      f.src = f.dataset.src;
+    }), { rootMargin: '300px' });
+    document.querySelectorAll('iframe[data-src]').forEach((f) => io.observe(f));
   }
+
+  // Gallery images load together as the strip comes near, so the loop never shows gaps.
+  const gal = document.querySelector('[data-gal]');
+  const loadGal = () => gal.querySelectorAll('img[data-src]').forEach((i) => {
+    i.addEventListener('load', () => i.classList.add('in'), { once: true });
+    i.decoding = 'async'; i.src = i.dataset.src; i.removeAttribute('data-src');
+  });
+  if ('IntersectionObserver' in window) {
+    const gio = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { gio.disconnect(); loadGal(); } }, { rootMargin: '600px' });
+    gio.observe(gal);
+  } else loadGal();
+})();
 </script>
 </body>
 </html>
